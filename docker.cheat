@@ -1,0 +1,25 @@
+% docker
+
+# stops and then starts a container
+docker restart <CONTAINER_NAME_OR_ID>
+equivalent:
+docker stop <CONTAINER_NAME_OR_ID>
+docker start <CONTAINER_NAME_OR_ID>
+
+# find the name or ID of container
+docker ps -a
+
+# start all containers
+docker restart $(docker ps -aq)
+
+# remote into container as root
+docker exec -it  --user root <container_name_or_id> /bin/bash
+
+# view logs (useful when in daemon mode)
+docker logs <CONTAINER_NAME_OR_ID>
+
+# force container update in compose
+docker compose pull
+
+# Stop and remove containers, networks, volumes, and images
+docker-compose down -v --rmi all --remove-orphans
