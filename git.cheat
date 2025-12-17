@@ -5,7 +5,14 @@ Settings > Developer Tools > Access Tokens
 git remote set-url origin https://<GITUSER>:<TOKEN>@github.com/<GITUSER>/<REPO>.git
 
 # creating a new repo
+create a new repo: https://github.com/new
 git init
 git remote add origin https://github.com/<YOUR_USERNAME>/<REPO_NAME>.git
 git branch -M main
 git push -u origin main
+
+# push to github (main branch)
+git status
+git add .
+git commit -m "<message>"
+git push origin main
