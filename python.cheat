@@ -57,3 +57,20 @@ tar_buffer.close()
 # fake smtp server to catch emails
 apt install python3-aiosmtpd
 aiosmtpd -n -l 127.0.0.1:587
+
+# project initialize
+uv init <FOLDER>
+uv init # this will create a project using current directory
+
+# create virtual environment
+uv venv
+
+# update dependencies to pyproject.toml
+uv add <dependency> # it will automatically create a venv for you also
+uv remove <dependency>
+
+# view dependencies
+uv tree
+
+# pull all dependencies from pyproject.toml
+uv sync
