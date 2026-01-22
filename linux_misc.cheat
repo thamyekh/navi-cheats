@@ -155,3 +155,6 @@ sudo ip route add default via 10.10.7.129 dev eth1 onlink
 
 # iptables show all rules and droped packets
 sudo iptables -vnL
+
+# wipe drive
+sudo dd if=/dev/zero of=/dev/sdX bs=4096 status=progress

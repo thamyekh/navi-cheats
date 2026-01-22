@@ -14,6 +14,7 @@ tofu init
 tofu validate
 
 # show vpc deets
+tofu state list
 tofu state show aws_vpc.<VPC_NAME>
 
 # view changes to your infrastructure
