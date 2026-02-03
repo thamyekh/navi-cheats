@@ -3,6 +3,9 @@
 # virt-manager service
 sudo systemctl start libvirtd
 
+# mouse keyboard back to host
+left alt + left ctrl
+
 # windows agents
 https://github.com/virtio-win/virtio-win-pkg-scripts
 https://www.spice-space.org/download.html
