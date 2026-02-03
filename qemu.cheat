@@ -1,5 +1,8 @@
 % qemu
 
+# virt-manager service
+sudo systemctl start libvirtd
+
 # windows agents
 https://github.com/virtio-win/virtio-win-pkg-scripts
 https://www.spice-space.org/download.html
