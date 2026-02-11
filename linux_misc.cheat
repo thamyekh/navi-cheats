@@ -156,5 +156,14 @@ sudo ip route add default via 10.10.7.129 dev eth1 onlink
 # iptables show all rules and droped packets
 sudo iptables -vnL
 
+# iptables delete rule by line number
+sudo iptables -vnL --line-numbers
+sudo iptables -D INPUT <line-number>
+sudo iptables -D OUTPUT <line-number>
+sudo iptables -D FORWARD <line-number>
+nat rules:
+sudo iptables -t nat -vnL POSTROUTING --line-numbers
+sudo iptables -t nat -D POSTROUTING <line-number>
+
 # wipe drive
 sudo dd if=/dev/zero of=/dev/sdX bs=4096 status=progress
