@@ -1,0 +1,11 @@
+% tailscale
+
+# network behind any node
+sudo tailscale up --accept-routes
+tailscale up --accept-routes --advertise-routes=192.168.100.0/24 --accept-dns=false
+
+# show devices nodes endpoints
+tailscale status
+
+# routes
+ip route show table 52
