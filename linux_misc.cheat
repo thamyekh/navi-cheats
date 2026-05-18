@@ -167,3 +167,11 @@ sudo iptables -t nat -D POSTROUTING <line-number>
 
 # wipe drive
 sudo dd if=/dev/zero of=/dev/sdX bs=4096 status=progress
+
+# connect wifi
+(printf "ctrl_interface=/run/wpa_supplicant\nupdate_config=1\nap_scan=1\ncountry=NZ\n" ; wpa_passphrase "<YOUR_SSID>" "<YOUR_PASSWORD>") | sudo tee /etc/wpa_supplicant/wpa_supplicant.conf
+sudo wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant/wpa_supplicant.conf
+sudo dhcpcd wlan0
+
+# capslock as esc
+setxkbmap -option caps:escape

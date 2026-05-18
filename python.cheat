@@ -74,3 +74,6 @@ uv tree
 
 # pull all dependencies from pyproject.toml
 uv sync
+
+# install python as cli tool
+uv tool install <package_name>
