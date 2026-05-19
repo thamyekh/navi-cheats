@@ -64,6 +64,7 @@ uv init # this will create a project using current directory
 
 # create virtual environment
 uv venv
+. .venv/bin/activate
 
 # update dependencies to pyproject.toml
 uv add <dependency> # it will automatically create a venv for you also
@@ -77,3 +78,6 @@ uv sync
 
 # install python as cli tool
 uv tool install <package_name>
+
+# install from requirements.txt
+uv pip install -r requirements.txt
