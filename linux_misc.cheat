@@ -71,6 +71,11 @@ sudo lsusb -v
 # 7z extract one file only
 7z e <archive.zip> -o <outputdir> <fileFilter>
 
+# zip max compression recursively
+zip -9r <archive.zip> <path>
+zip -9r <archive.zip> <path>/* # <--- excludes hidden/dotfiles
+
+
 # chown user and group (recursively)
 chown newuser:newgroup example.txt
 chown -R newuser:newgroup /path/to/directory

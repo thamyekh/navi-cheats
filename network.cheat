@@ -1,4 +1,4 @@
-% networkmanager
+% network
 
 # status
 sudo systemctl status NetworkManager
@@ -16,3 +16,17 @@ sudo nmcli device reapply
 sudo nmcli device modify <interface_name> ipv4.address <ip_address>
 sudo nmcli device reapply <interface_name>
 
+# mac spoof
+sudo ip link set <interface> down
+sudo macchanger -r <interface> # random
+sudo macchanger -m de:ad:be:ef:f0:0d # specific
+
+# dns dig
+dig <url> # use local dns config
+dig @<dns_ip> <url> # use explicit dns server
+
+# reverse dns lookup
+dig @<dns_ip> -x <ip>
+
+# arp scan
+sudo netdiscover -i <interface> -r <subnet>/24

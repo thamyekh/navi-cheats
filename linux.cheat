@@ -52,4 +52,6 @@ convert -size 100x100 xc:red output.png
 convert -size 100x100 gradient:blue-red gradient.png
 convert -size 100x100 pattern:checkerboard checker.png
 
+# create shadow hash
+openssl passwd -6 <password_to_hash>
 $ LHOST: ip -f inet addr show tun0 | sed -En -e 's/.*inet ([0-9.]+).*/\1/p'
