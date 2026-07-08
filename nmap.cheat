@@ -1,10 +1,13 @@
 % nmap
 
-# rustscan
-rustscan -a <IP> -r 0-65535
+# phase 1: host discovery
+nmap <subnet>/24 -sn -n -v --min-rate=10000
 
-# rustscan config
-$HOME/rustscan.toml
+# phase 2: fast
+nmap <ip> -sS -p- -n -Pn -v
+
+# phase 3: thorough (best for specific ports)
+nmap <ip> -A -p<port>,<port2> -n -Pn -v
 
 # static portable nmap linux
 tar xvzf nmap-7.94SVN-x86_64-portable.tar.gz && ./run-nmap.sh -sV -Pn -p0- 172.16.179.160,164-169 -T4
@@ -30,3 +33,6 @@ fscan.exe -h 192.168.1.1/24 -socks5 127.0.0.1:1080 (Proxy only supports simple t
 fscan.exe -h 192.168.1.1/24 -m ms17010 -sc add (Built-in functions such as adding users are only applicable to alternative tools, and other special tools for using ms17010 are recommended)
 fscan.exe -h 192.168.1.1/24 -m smb2 -user admin -hash xxxxx (Hash collision)
 fscan.exe -h 192.168.1.1/24 -m wmiexec -user admin -pwd password -c xxxxx(Wmiexec module no echo command execution)
+
+# netbios sweep windows discovery
+nbtscan -r <subnet>/24

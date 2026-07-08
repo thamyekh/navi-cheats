@@ -12,14 +12,36 @@ nmcli networking on
 sudo vim /etc/NetworkManager/system-connections
 sudo nmcli device reapply
 
+# set ip address temporary until reboot
+ip link show
+sudo ip addr add 192.168.1.50/24 dev eth0
+sudo ip link set dev eth0 up
+sudo ip route add 10.0.0.0/24 via 192.168.1.1 dev eth0
+optional default gateway:
+sudo ip route add default via 192.168.1.1
+
+# set IP address via CLI persistent
+nmcli connection modify "Wired connection 1" ipv4.addresses 192.168.1.50/24 ipv4.gateway 192.168.1.1 ipv4.dns "8.8.8.8,8.8.4.4" ipv4.method manual
+
 # change IP address via CLI
 sudo nmcli device modify <interface_name> ipv4.address <ip_address>
 sudo nmcli device reapply <interface_name>
 
+# delete route
+sudo ip route del 10.0.0.0/24 via 192.168.1.1 dev eth0
+
+# dhcp
+sudo dhcpcd <interface>
+
+# connect wifi
+(printf "ctrl_interface=/run/wpa_supplicant\nupdate_config=1\nap_scan=1\ncountry=NZ\n" ; wpa_passphrase "<YOUR_SSID>" "<YOUR_PASSWORD>") | sudo tee /etc/wpa_supplicant/wpa_supplicant.conf
+sudo wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant/wpa_supplicant.conf
+sudo dhcpcd wlan0
+
 # mac spoof
 sudo ip link set <interface> down
 sudo macchanger -r <interface> # random
-sudo macchanger -m de:ad:be:ef:f0:0d # specific
+sudo macchanger -m de:ad:be:ef:f0:0d <interface> # specific
 
 # dns dig
 dig <url> # use local dns config
@@ -30,3 +52,6 @@ dig @<dns_ip> -x <ip>
 
 # arp scan
 sudo netdiscover -i <interface> -r <subnet>/24
+
+# snmp public community string
+snmpwalk <ip> -c public

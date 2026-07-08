@@ -2,6 +2,10 @@
 
 # smbclient anonymous list
 smbclient -L //<RHOST> -U ''
+smbclient -U '<DOMAIN>/USERNAME%<PASSWORD>' //<RHOST>
+smbclient -U '<user>' -N //<RHOST> # <--- dont ask for password
+smbclient ... --option='client min protocol=smb2' # <--- set smb.conf in cli
+
 
 # windows mount smb
 net use z: <BS><BS><LHOST><BS>share /user:kali kali
