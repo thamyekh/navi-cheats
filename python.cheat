@@ -1,8 +1,14 @@
-% python
+# % python
 
 # create virtual environment venv
 python3 -m venv env
 . ./env/bin/activate
+
+# portable python venv using uv
+uv venv --relocatable
+uv add -r requirements.txt
+VIRTUAL_ENV=$(pwd)/.venv uv sync --no-dev --link-mode=copy --active
+cp -rL <PY_PROJ_FOLDER> <PATH_TO_USB>
 
 # install dependencies from file
 pip install -r requirements.txt
@@ -60,7 +66,8 @@ aiosmtpd -n -l 127.0.0.1:587
 
 # project initialize
 uv init <FOLDER>
-uv init # this will create a project using current directory
+uv init # init project from current directory
+uv init --bare # init project without main.py
 
 # create virtual environment
 uv venv
