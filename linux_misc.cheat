@@ -178,3 +178,16 @@ sudo dd if=/dev/zero of=/dev/sdX bs=4096 status=progress
 
 # capslock as esc
 setxkbmap -option caps:escape
+
+# create iso
+genisoimage -r -J -allow-lowercase -allow-multidot -l -o output.iso /path/to/source_directory
+
+# mount cd dvd iso
+sudo mount /dev/sr0
+
+# offline deb install
+cd /var/cache/apt/archives
+sudo apt clean
+sudo apt install --download-only <package>
+// transfer to airgapped system
+sudo dpkg -i *.deb
